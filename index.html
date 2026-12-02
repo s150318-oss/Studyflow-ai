@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b14" />
+  <title>StudyFlow AI — Your study space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#top"><span class="brand-mark">S</span><span>StudyFlow<span class="brand-ai"> AI</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="workspace"><span>▦</span> Study workspace</button>
+      <button class="nav-item" data-view="library"><span>▤</span> My study notes</button>
+      <div class="sidebar-bottom"><div class="avatar">AI</div><div><strong>Your study space</strong><small>Learn smarter, every day</small></div></div>
+    </aside>
+
+    <main class="main" id="top">
+      <header class="topbar"><div class="mobile-brand"><span class="brand-mark">S</span> StudyFlow AI</div><div class="topbar-right"><span class="status-dot"></span><span>AI study assistant</span></div></header>
+      <section class="hero">
+        <div class="eyebrow"><span class="sparkle">✦</span> YOUR PERSONAL AI STUDY SPACE</div>
+        <h1>Turn your notes into<br><span>your next big win.</span></h1>
+        <p>Upload your study material. Get clear summaries, practice quizzes, flashcards and answers — all in one place.</p>
+      </section>
+
+      <section class="upload-card" id="uploadCard">
+        <div class="upload-heading"><div><div class="section-kicker">STEP 01</div><h2>Bring your material</h2><p>Start with a PDF or paste your notes below.</p></div><div class="file-icon">↥</div></div>
+        <label class="dropzone" id="dropzone" for="fileInput"><input id="fileInput" type="file" accept="application/pdf,.pdf" /><div class="upload-symbol">↑</div><strong>Drop your PDF here, or <span>browse files</span></strong><small>PDF files · Up to 15 MB</small><div id="fileName" class="file-name">No file selected</div></label>
+        <div class="or-divider"><span>OR PASTE YOUR NOTES</span></div>
+        <textarea id="sourceText" class="source-text" placeholder="Paste lecture notes, textbook excerpts, or any study material here..."></textarea>
+        <div class="upload-footer"><span id="sourceCount">0 characters</span><button id="generateBtn" class="primary-btn" disabled>Generate study pack <span>→</span></button></div>
+        <div id="status" class="status" role="status"></div>
+      </section>
+
+      <section class="tools-section">
+        <div class="section-kicker">STEP 02</div><h2>Your study toolkit</h2><p class="muted">Everything you need to understand, remember and ace it.</p>
+        <div class="tool-grid">
+          <button class="tool-card selected" data-tool="summary"><span class="tool-icon purple">▤</span><span class="tool-title">Smart summary</span><span class="tool-desc">Clear, structured notes from your material.</span><span class="tool-arrow">↗</span></button>
+          <button class="tool-card" data-tool="quiz"><span class="tool-icon blue">✓</span><span class="tool-title">Practice quiz</span><span class="tool-desc">Test your knowledge with AI questions.</span><span class="tool-arrow">↗</span></button>
+          <button class="tool-card" data-tool="flashcards"><span class="tool-icon orange">▣</span><span class="tool-title">Flashcards</span><span class="tool-desc">Memorise key terms with quick recall.</span><span class="tool-arrow">↗</span></button>
+          <button class="tool-card" data-tool="chat"><span class="tool-icon green">✳</span><span class="tool-title">Ask your material</span><span class="tool-desc">Get explanations grounded in your notes.</span><span class="tool-arrow">↗</span></button>
+        </div>
+      </section>
+
+      <section class="results-section" id="resultsSection" hidden>
+        <div class="results-head"><div><div class="section-kicker">STEP 03</div><h2 id="resultTitle">Your study pack</h2><p class="muted" id="resultSubtitle">Generated from your material.</p></div><button id="downloadBtn" class="secondary-btn">↓ Export PDF</button></div>
+        <div class="result-tabs"><button class="result-tab active" data-result="summary">Summary</button><button class="result-tab" data-result="quiz">Quiz</button><button class="result-tab" data-result="flashcards">Flashcards</button><button class="result-tab" data-result="chat">Ask AI</button></div>
+        <div id="resultContent" class="result-content"></div>
+      </section>
+      <footer>Made for focused learning <span>✦</span> StudyFlow AI</footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
