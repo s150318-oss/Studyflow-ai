@@ -18,7 +18,7 @@ fileInput.addEventListener("change",()=>{
   const file = fileInput.files[0];
   if(!file) return;
   if(file.type !== "application/pdf"){ $("status").textContent="Please choose a PDF file."; return; }
-  if(file.size > 15*1024*1024){ $("status").textContent="This starter version supports PDFs up to 15 MB."; fileInput.value=""; return; }
+  if(file.size > 500*1024*1024){ $("status").textContent="This starter version supports PDFs up to 15 MB."; fileInput.value=""; return; }
   selectedFile=file; $("fileName").textContent=file.name; updateReady();
 });
 const dropzone=$("dropzone");
